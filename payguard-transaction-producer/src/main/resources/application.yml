@@ -1,0 +1,8 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: payguard-transaction-producer
+  kafka:
+    bootstrap-servers: localhost:19092

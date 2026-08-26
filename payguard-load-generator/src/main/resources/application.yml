@@ -1,0 +1,5 @@
+spring:
+  application:
+    name: payguard-load-generator
+  kafka:
+    bootstrap-servers: localhost:19092

@@ -1,0 +1,15 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: payguard-ledger-service
+  kafka:
+    bootstrap-servers: localhost:19092
+  datasource:
+    url: jdbc:postgresql://localhost:15432/payguard
+    username: payguard
+    password: payguard
+  jpa:
+    hibernate:
+      ddl-auto: validate
