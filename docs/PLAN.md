@@ -289,6 +289,7 @@ Final README pass (diagrams already live in this doc), first push to your `sraja
 ---
 
 ## Working agreement
+- **Spec-driven phases.** Before any scaffolding or coding for a phase, write detailed spec(s) in `docs/specs/phase-N-*.md` (functional spec + a mandatory test spec covering unit and integration test cases) and get sign-off. See the `phase-spec` skill (`.claude/skills/phase-spec/`) for the exact template and workflow.
 - We go phase by phase — I won't scaffold ahead of the phase we're on.
 - Within each phase, "You code" items are yours to write by hand (that's where the learning is); ping me for review/debugging, not for me to write it for you.
 - "I scaffold" items are boilerplate/infra I'll generate so you're not stuck on plumbing instead of Kafka concepts.

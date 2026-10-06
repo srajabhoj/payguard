@@ -1,0 +1,31 @@
+meta {
+  name: Submit Large Transaction
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:8081/transactions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "accountId": "acct-1001",
+    "amount": 250000.00,
+    "currency": "INR",
+    "merchantId": "merchant-99",
+    "mcc": "6011",
+    "channel": "ATM",
+    "geo": {
+      "lat": 28.7041,
+      "lon": 77.1025
+    },
+    "timestamp": "2026-08-26T10:16:05Z"
+  }
+}

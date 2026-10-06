@@ -1,0 +1,31 @@
+meta {
+  name: Submit Transaction
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:8081/transactions
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "accountId": "acct-1001",
+    "amount": 4599.00,
+    "currency": "INR",
+    "merchantId": "merchant-77",
+    "mcc": "5812",
+    "channel": "UPI",
+    "geo": {
+      "lat": 12.9716,
+      "lon": 77.5946
+    },
+    "timestamp": "2026-08-26T10:15:30Z"
+  }
+}
