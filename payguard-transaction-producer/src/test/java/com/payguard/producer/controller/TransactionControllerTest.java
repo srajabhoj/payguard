@@ -1,7 +1,6 @@
 package com.payguard.producer.controller;
 
-import com.payguard.common.transaction.Channel;
-import com.payguard.common.transaction.GeoPoint;
+import com.payguard.producer.TransactionTestFixtures;
 import org.junit.jupiter.api.BeforeEach;
 import org.mockito.ArgumentCaptor;
 import org.springframework.http.MediaType;
@@ -44,23 +43,9 @@ public class TransactionControllerTest {
 
         Transaction transaction;
 
-        private Transaction.TransactionBuilder getBaseTransactionBuilder() {
-                return Transaction.builder()
-                        .geo(GeoPoint.builder()
-                                .lat(12.34)
-                                .lon(56.78)
-                                .build())
-                        .mcc("1234")
-                        .merchantId("merchant-1")
-                        .accountId("account-1")
-                        .amount(new java.math.BigDecimal("100.00"))
-                        .currency("USD")
-                        .channel(Channel.POS);
-        }
-
         @BeforeEach
         public void setup() {
-                this.transaction=getBaseTransactionBuilder()
+                this.transaction=TransactionTestFixtures.baseTransactionBuilder()
                         .id(UUID.randomUUID())
                         .timestamp(Instant.now())
                         .build();
@@ -83,7 +68,7 @@ public class TransactionControllerTest {
 
         @Test
         public void idAndTimestampOmitted_controllerGeneratesThem() throws Exception {
-                Transaction transactionWithoutIdAndTimestamp = getBaseTransactionBuilder()
+                Transaction transactionWithoutIdAndTimestamp = TransactionTestFixtures.baseTransactionBuilder()
                         .build();
 
                 given(kafkaTemplate.send(anyString(), anyString(), any()))
